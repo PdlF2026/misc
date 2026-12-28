@@ -1,10 +1,11 @@
 If:
   PathMatch: [.*\.cpp, .*\.hpp, .*\.cc, .*\.hh, .*\.cxx, .*\.hxx]
 
-# CPP
+# MARK: C++
 
 CompileFlags:
   Add:
+    - "-xc++"
     - "-std=c++26"
     - "-fparse-all-comments"
     - "--target=x86_64-w64-mingw32"
@@ -123,10 +124,11 @@ Diagnostics:
 If:
   PathMatch: [.*\.c, .*\.h]
 
-# C
+# MARK: C
 
 CompileFlags:
   Add:
+    - "-xc"
     - "-std=c23"
     - "-fparse-all-comments"
     - "--target=x86_64-w64-mingw32"
@@ -227,5 +229,118 @@ Diagnostics:
     FastCheckFilter: None
   UnusedIncludes: Strict
   MissingIncludes: Strict
+
+---
+If:
+  PathMatch: [.*\.m, .*\.hm]
+
+# MARK: Objective-C
+
+CompileFlags:
+  Add:
+    - "-xobjective-c"
+    - "-fobjc-arc"
+    - "-std=c23"
+    - "-fparse-all-comments"
+    - "--target=x86_64-w64-mingw32"
+    - "-Wlifetime-safety"
+    - "-Wall"
+    - "-Wconversion"
+    - "-Wextra"
+    - "-pedantic"
+    - "-Wshadow"
+    - "-Wfloat-equal"
+    - "-Wlifetime"
+    - "-Wimplicit-fallthrough"
+  # CompilationDatabase: Ancestors # ERROR: Matches multiple schemas when only one must validate.
+  Compiler: C:\\DEV\\SDKs\\llvmMinGW\\compiler\\bin\\clang
+  BuiltinHeaders: QueryDriver
+Completion:
+  AllScopes: true
+  ArgumentLists: FullPlaceholders
+  HeaderInsertion: IWYU
+  CodePatterns: All
+  MacroFilter: ExactPrefix
+InlayHints:
+  Enabled: true
+  ParameterNames: true # function args names and more
+  DeducedTypes: true
+  Designators: true # at arrays for instance
+  BlockEnd: true # block ends
+  DefaultArguments: false
+  TypeNameLimit: 40
+Hover:
+  ShowAKA: true
+  MacroContentsLimit: 2048 # default: 2048
+Documentation:
+  CommentFormat: Doxygen
+Index:
+  Background: Build
+  StandardLibrary: true
+Style:
+  FullyQualifiedNamespaces: []
+Diagnostics:
+  ClangTidy:
+    Add:
+      [
+        bugprone-*,
+        concurrency-*,
+        google-build-namespaces,
+        google-global-names-in-headers,
+        google-runtime-operator,
+        llvm-header-guard,
+        llvm-include-order,
+        llvm-prefer-isa-or-dyn-cast-in-conditionals,
+        misc-*,
+        modernize-*,
+        performance-*,
+        portability-*,
+        readability-*,
+        readability-static-accessed-through-instance,
+        clang-analyzer-*,
+      ]
+    Remove:
+      [
+        misc-use-anonymous-namespace,
+        misc-use-internal-linkage,
+        bugprone-easily-swappable-parameters,
+        readability-identifier-length,
+        readability-magic-numbers,
+        readability-trailing-comma,
+        readability-redundant-parentheses,
+      ]
+    CheckOptions:
+      readability-identifier-naming.AggressiveDependentMemberLookup: true
+      readability-identifier-naming.ClassCase: CamelCase
+      readability-identifier-naming.ClassMethodCase: lower_case
+      readability-identifier-naming.PublicMemberCase: camelBack
+      readability-identifier-naming.PrivateMemberCase: camelBack
+      readability-identifier-naming.PrivateMemberSuffix: "_"
+      readability-identifier-naming.ProtectedMemberCase: camelBack
+      readability-identifier-naming.ProtectedMemberSuffix: "_"
+      readability-identifier-naming.ProtectedConstantMemberSuffix: "_"
+      readability-identifier-naming.ClassMemberCase: camelBack
+      readability-identifier-naming.FunctionCase: lower_case
+      readability-identifier-naming.VariableCase: camelBack
+      readability-identifier-naming.ConceptCase: CamelCase
+      readability-identifier-naming.EnumCase: CamelCase
+      readability-identifier-naming.ParameterCase: camelBack
+      readability-identifier-naming.EnumConstantCase: CamelCase
+      readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
+      readability-identifier-naming.NamespaceCase: lower_case
+      readability-identifier-naming.MethodCase: lower_case
+      readability-identifier-naming.StructCase: CamelCase
+      readability-identifier-naming.UnionCase: CamelCase
+      readability-identifier-naming.TypedefCase: CamelCase
+      readability-identifier-naming.TypeAliasCase: CamelCase
+      readability-identifier-naming.ScopedEnumConstantCase: CamelCase
+      readability-identifier-naming.TemplateParameterCase: CamelCase
+      readability-identifier-naming.ParameterPackCase: camelBack
+      readability-identifier-naming.ValueTemplateParameterCase: camelBack
+    FastCheckFilter: None
+  UnusedIncludes: Strict
+  MissingIncludes: Strict
+
+##################################################################
 
 # Pablo de la Fuente 2026
