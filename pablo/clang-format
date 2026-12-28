@@ -1,5 +1,3 @@
-# FORMAT STYLE: DBIR (Distinction Based Identification Readability)
-
 # MARK: Others
 Language: Cpp
 BasedOnStyle: LLVM
@@ -19,7 +17,7 @@ IntegerLiteralSeparator:
 KeepFormFeed: false
 LineEnding: LF
 NumericLiteralCase:
-  ExponentLetter: Leave
+  ExponentLetter: Lower
   HexDigit: Upper
   Prefix: Lower
   Suffix: Upper
@@ -27,12 +25,25 @@ BreakAdjacentStringLiterals: true
 PenaltyBreakAssignment: 100
 ReflowComments: Always
 SeparateDefinitionBlocks: Always
-SortIncludes:
-  Enabled: true
 SortUsingDeclarations: Lexicographic
 Standard: Latest
-UseCRLF: false
 UseTab: Never
+OneLineFormatOffRegex: ^(// NOLINT|logger$)
+RawStringFormats:
+  - Language: C
+    Delimiters:
+      - c
+    BasedOnStyle: LLVM
+    CanonicalDelimiter: c
+  - Language: Cpp
+    Delimiters:
+      - cc
+      - cpp
+    BasedOnStyle: LLVM
+    CanonicalDelimiter: cpp
+TemplateNames: []
+TypeNames: []
+VariableTemplates: []
 
 # MARK: Pointer alignment
 DerivePointerAlignment: false
@@ -70,7 +81,7 @@ AllowAllArgumentsOnNextLine: true
 AllowAllParametersOfDeclarationOnNextLine: true
 AllowBreakBeforeNoexceptSpecifier: OnlyWithParen
 
-# MARK: Allowing shorts & empty
+# MARK: Shorts | Empty
 AllowShortBlocksOnASingleLine: Empty
 AllowShortFunctionsOnASingleLine: Empty
 AllowShortCaseExpressionOnASingleLine: true
@@ -81,29 +92,25 @@ AllowShortIfStatementsOnASingleLine: Never
 AllowShortLambdasOnASingleLine: Inline
 AllowShortLoopsOnASingleLine: false
 AllowShortNamespacesOnASingleLine: false
+AllowShortRecordOnASingleLine: EmptyAndAttached
 
-# Deprecated </
-# AllowAllConstructorInitializersOnNextLine: true
-# AlwaysBreakAfterDefinitionReturnType: None
-# AlwaysBreakAfterReturnType: None
-# AlwaysBreakTemplateDeclarations: "Yes"
-# />
-
-# Deprecated </
-# BinPackArguments: false
-# BinPackParameters: OnePerLine
-# />
-
-# MARK: packing
+# MARK: Packing
 BinPackLongBracedList: true
+PackArguments:
+  BinPack: BinPack
+  BreakAfter: 0 # This option only applies with BinPack: UseBreakAfter.
 PackConstructorInitializers: CurrentLine
+PackParameters:
+  BinPack: BinPack
+  BreakAfter: 0 # This option only applies with BinPack: UseBreakAfter.
 
 # MARK: Spacing
 SpaceBeforeAssignmentOperators: true
 SpaceBeforeCtorInitializerColon: true
+SpaceBeforeEnumUnderlyingTypeColon: true
 SpaceBeforeInheritanceColon: true
 SpaceBeforeRangeBasedForLoopColon: true
-SpaceAroundPointerQualifiers: Both
+SpaceAroundPointerQualifiers: Before
 BitFieldColonSpacing: Both
 SpacesInAngles: Never
 SpaceAfterCStyleCast: false
@@ -114,6 +121,7 @@ SpaceBeforeCaseColon: false
 SpaceBeforeCpp11BracedList: false
 SpaceBeforeSquareBrackets: false
 SpacesInContainerLiterals: false
+SpaceInEmptyBraces: Never
 SpaceBeforeParens: Custom
 SpacesBeforeTrailingComments: 1
 SpacesInLineCommentPrefix:
@@ -141,7 +149,7 @@ SpacesInParensOptions:
 SpacesInSquareBrackets: false
 
 # MARK: Wrapping
-BracedInitializerIndentWidth: 4 # If unset or negative, ContinuationIndentWidth is used
+BracedInitializerIndentWidth: 4 # If unset or negative, ContinuationIndentWidth is used.
 BreakBeforeBraces: Custom # Configure each individual brace in BraceWrapping.
 BraceWrapping: #| true => Allman #| false => K&R
   AfterClass: true
@@ -158,41 +166,49 @@ BraceWrapping: #| true => Allman #| false => K&R
   BeforeElse: false
   BeforeLambdaBody: false
   BeforeWhile: false
+  IndentBraces: false
 
-  # Splitting empty things
+  # Splitting empty things.
   SplitEmptyFunction: false
   SplitEmptyNamespace: false
   SplitEmptyRecord: false
 
-  IndentBraces: false
-
-# MARK: breaking
+# MARK: Breaking
 AlwaysBreakBeforeMultilineStrings: false
+AllowBreakBeforeQtProperty: true
 BreakAfterAttributes: Always
-BreakAfterReturnType: Automatic # This is deprecated. See Automatic below.
+BreakAfterOpenBracketBracedList: false
+BreakAfterOpenBracketFunction: false
+BreakAfterOpenBracketIf: true
+BreakAfterOpenBracketLoop: true
+BreakAfterOpenBracketSwitch: true
+BreakAfterReturnType: Automatic
 BreakBeforeBinaryOperators: All
+BreakBeforeCloseBracketBracedList: false
+BreakBeforeCloseBracketFunction: false
+BreakBeforeCloseBracketIf: false
+BreakBeforeCloseBracketLoop: true
+BreakBeforeCloseBracketSwitch: true
 BreakBeforeConceptDeclarations: Always
 BreakBeforeInlineASMColon: Always
+BreakBeforeReturnType: None
 BreakBeforeTemplateCloser: false
 BreakBeforeTernaryOperators: true
 BreakBinaryOperations: Never
 BreakConstructorInitializers: BeforeColon
+BreakFunctionDeclarationParameters: false
 BreakFunctionDefinitionParameters: false
 BreakInheritanceList: AfterComma
 BreakStringLiterals: true
 BreakTemplateDeclarations: "Yes"
 RequiresClausePosition: OwnLine
 
-# Deprecated </
-# ConstructorInitializerAllOnOneLineOrOnePerLine: false
-# />
-
 # MARK: Empty lines
 EmptyLineAfterAccessModifier: Never
 EmptyLineBeforeAccessModifier: Always
 KeepEmptyLines:
   AtStartOfBlock: false
-  # AtEndOfBlock: false (not supported?)
+  # AtEndOfBlock: false
   AtStartOfFile: false
   AtEndOfFile: false
 MaxEmptyLinesToKeep: 2
@@ -206,7 +222,6 @@ WrapNamespaceBodyWithEmptyLines: Never
 # MARK: Preprocessor
 ForEachMacros: [RANGES_FOR, FOREACH]
 IfMacros: [IF]
-IncludeBlocks: Merge
 TypenameMacros: [STACK_OF, LIST]
 SkipMacroDefinitionBody: false
 StatementAttributeLikeMacros:
@@ -215,6 +230,32 @@ StatementMacros:
   - Q_UNUSED
   - QT_REQUIRE_VERSION
 WhitespaceSensitiveMacros: [STRINGIZE, PP_STRINGIZE]
+SortIncludes:
+  Enabled: true
+IncludeCategories:
+  - Regex: '^"(llvm|llvm-c|clang|clang-c)/'
+    Priority: 2
+    SortPriority: 2
+    CaseSensitive: true
+  - Regex: '^((<|")(gtest|gmock|isl|json)/)'
+    Priority: 3
+  - Regex: "<[[:alnum:].]+>"
+    Priority: 4
+  - Regex: ".*"
+    Priority: 1
+    SortPriority: 0
+IncludeBlocks: Merge
+IncludeIsMainRegex: "(_test)?$"
+IncludeIsMainSourceRegex: ""
+MacroBlockBegin: "^NS_MAP_BEGIN|\
+  NS_TABLE_HEAD$"
+MacroBlockEnd: "^\
+  NS_MAP_END|\
+  NS_TABLE_.*_END$"
+Macros: []
+MacrosSkippedByRemoveParentheses: []
+MainIncludeChar: Any
+NamespaceMacros: []
 
 # MARK: Tab & limits
 AccessModifierOffset: -2
@@ -245,3 +286,82 @@ RemoveEmptyLinesInUnwrappedLines: true
 RemoveParentheses: Leave
 RemoveBracesLLVM: false
 RemoveSemicolon: false
+
+# MARK: Penalties
+PenaltyBreakBeforeFirstCallParameter: 0
+PenaltyBreakBeforeMemberAccess: 0
+PenaltyBreakComment: 0
+PenaltyBreakFirstLessLess: 0
+PenaltyBreakOpenParenthesis: 0
+PenaltyBreakScopeResolution: 0
+PenaltyBreakString: 0
+PenaltyBreakTemplateDeclaration: 0
+PenaltyExcessCharacter: 0
+PenaltyIndentedWhitespace: 0
+PenaltyReturnTypeOnItsOwnLine: 0
+
+# MARK: Objective C
+ObjCBinPackProtocolList: Auto
+ObjCBlockIndentWidth: 4
+ObjCBreakBeforeNestedBlockParam: true
+ObjCPropertyAttributeOrder:
+  [
+    class,
+    direct,
+    atomic,
+    nonatomic,
+    assign,
+    retain,
+    strong,
+    copy,
+    weak,
+    unsafe_unretained,
+    readonly,
+    readwrite,
+    getter,
+    setter,
+    nullable,
+    nonnull,
+    null_resettable,
+    null_unspecified,
+  ]
+ObjCSpaceAfterMethodDeclarationPrefix: true
+ObjCSpaceAfterProperty: true
+ObjCSpaceBeforeProtocolList: false
+
+# MARK: TableGen
+AlignConsecutiveTableGenBreakingDAGArgColons: false
+AlignConsecutiveTableGenCondOperatorColons: true
+AlignConsecutiveTableGenDefinitionColons: false
+TableGenBreakInsideDAGArg: BreakElements # Works only when TableGenBreakInsideDAGArg is not DontBreak.
+TableGenBreakingDAGArgOperators: [ins, outs]
+
+# MARK: Java / JS / JSON / Verilog
+BreakAfterJavaFieldAnnotations: true
+BreakArrays: false # JSON
+SortJavaStaticImport: Before
+JavaImportGroups: [com, org]
+JavaScriptQuotes: Double
+JavaScriptWrapImports: true
+SpaceBeforeJsonColon: false
+VerilogBreakBetweenInstancePorts: true
+
+# MARK: Deprecated
+AllowAllConstructorInitializersOnNextLine: true
+AlwaysBreakAfterDefinitionReturnType: None
+AlwaysBreakAfterReturnType: None
+AlwaysBreakTemplateDeclarations: "Yes"
+BinPackArguments: false
+BinPackParameters: OnePerLine
+ConstructorInitializerAllOnOneLineOrOnePerLine: true
+DeriveLineEnding: false
+KeepEmptyLinesAtEOF: false
+KeepEmptyLinesAtTheStartOfBlocks: false
+SpacesInParentheses: false
+SpaceInEmptyParentheses: false
+SpacesInCStyleCastParentheses: false
+SpaceInEmptyBlock: false
+SpacesInConditionalStatement: false
+UseCRLF: false
+
+# end deprecated
