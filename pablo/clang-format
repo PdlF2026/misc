@@ -155,7 +155,7 @@ BraceWrapping: #| true => Allman #| false => K&R
   AfterClass: true
   AfterNamespace: true
   AfterExternBlock: false
-  AfterControlStatement: MultiLine
+  AfterControlStatement: Never
   AfterCaseLabel: false
   AfterEnum: false
   AfterFunction: false
@@ -365,3 +365,5 @@ SpacesInConditionalStatement: false
 UseCRLF: false
 
 # end deprecated
+
+# Pablo de la Fuente Sancho 2026
