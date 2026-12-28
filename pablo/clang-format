@@ -22,7 +22,6 @@ NumericLiteralCase:
   Prefix: Lower
   Suffix: Upper
 BreakAdjacentStringLiterals: true
-PenaltyBreakAssignment: 100
 ReflowComments: Always
 SeparateDefinitionBlocks: Always
 SortUsingDeclarations: Lexicographic
@@ -288,17 +287,18 @@ RemoveBracesLLVM: false
 RemoveSemicolon: false
 
 # MARK: Penalties
-PenaltyBreakBeforeFirstCallParameter: 0
-PenaltyBreakBeforeMemberAccess: 0
+PenaltyBreakAssignment: 50
+PenaltyBreakBeforeFirstCallParameter: 30
+PenaltyBreakBeforeMemberAccess: 140
 PenaltyBreakComment: 0
 PenaltyBreakFirstLessLess: 0
 PenaltyBreakOpenParenthesis: 0
-PenaltyBreakScopeResolution: 0
-PenaltyBreakString: 0
+PenaltyBreakScopeResolution: 300
+PenaltyBreakString: 1000
 PenaltyBreakTemplateDeclaration: 0
-PenaltyExcessCharacter: 0
+PenaltyExcessCharacter: 100000
 PenaltyIndentedWhitespace: 0
-PenaltyReturnTypeOnItsOwnLine: 0
+PenaltyReturnTypeOnItsOwnLine: 200
 
 # MARK: Objective C
 ObjCBinPackProtocolList: Auto
