@@ -1,0 +1,201 @@
+# MARK: COMMON
+
+Completion:
+  AllScopes: true
+  ArgumentLists: FullPlaceholders
+  HeaderInsertion: IWYU
+  CodePatterns: All
+  MacroFilter: ExactPrefix
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+  Designators: true
+  BlockEnd: true
+  DefaultArguments: false
+  TypeNameLimit: 40
+Hover:
+  ShowAKA: true
+  MacroContentsLimit: 2048
+Documentation:
+  CommentFormat: Doxygen
+Index:
+  Background: Build
+  StandardLibrary: true
+Style:
+  FullyQualifiedNamespaces: []
+Diagnostics:
+  MissingIncludes: Strict
+  Suppress: []
+  UnusedIncludes: Strict
+  ClangTidy:
+    FastCheckFilter: None
+    ExperimentalCustomChecks: false
+    CheckOptions:
+      readability-identifier-naming.AggressiveDependentMemberLookup: true
+      readability-identifier-naming.ClassCase: CamelCase
+      readability-identifier-naming.ClassMethodCase: lower_case
+      readability-identifier-naming.PublicMemberCase: camelBack
+      readability-identifier-naming.PrivateMemberCase: camelBack
+      readability-identifier-naming.PrivateMemberSuffix: "_"
+      readability-identifier-naming.ProtectedMemberCase: camelBack
+      readability-identifier-naming.ProtectedMemberSuffix: "_"
+      readability-identifier-naming.ProtectedConstantMemberSuffix: "_"
+      readability-identifier-naming.ClassMemberCase: camelBack
+      readability-identifier-naming.FunctionCase: lower_case
+      readability-identifier-naming.VariableCase: camelBack
+      readability-identifier-naming.ConceptCase: CamelCase
+      readability-identifier-naming.EnumCase: CamelCase
+      readability-identifier-naming.ParameterCase: camelBack
+      readability-identifier-naming.EnumConstantCase: CamelCase
+      readability-identifier-naming.MacroDefinitionCase: UPPER_CASE
+      readability-identifier-naming.NamespaceCase: lower_case
+      readability-identifier-naming.MethodCase: lower_case
+      readability-identifier-naming.StructCase: CamelCase
+      readability-identifier-naming.UnionCase: CamelCase
+      readability-identifier-naming.TypedefCase: CamelCase
+      readability-identifier-naming.TypeAliasCase: CamelCase
+      readability-identifier-naming.ScopedEnumConstantCase: CamelCase
+      readability-identifier-naming.TemplateParameterCase: CamelCase
+      readability-identifier-naming.ParameterPackCase: camelBack
+      readability-identifier-naming.ValueTemplateParameterCase: camelBack
+---
+If: # MARK: C++
+  PathMatch: [.*\.cpp, .*\.hpp, .*\.cc, .*\.hh, .*\.cxx, .*\.hxx]
+
+CompileFlags:
+  Compiler: clang++
+  BuiltinHeaders: QueryDriver
+  Add:
+    - "--target=x86_64-w64-mingw32"
+    - "-isystem"
+    - "C:/DEV/SDKs/abseil/include"
+    - "-xc++"
+    - "-std=c++26"
+    - "-fopenmp"
+    - "-fparse-all-comments"
+    # warnings on
+    - "-pedantic"
+    - "-Wall"
+    - "-Weverything"
+    # warnings off
+    - "-Wno-exit-time-destructors"
+    - "-Wno-global-constructors"
+    - "-Wno-missing-prototypes"
+    - "-Wno-padded"
+    - "-Wno-unsafe-buffer-usage"
+    - "-Wno-weak-vtables"
+    # compatibily off
+    - "-Wno-c++98-compat"
+    - "-Wno-c++98-compat-pedantic"
+    - "-Wno-c++11-compat"
+    - "-Wno-c++11-compat-pedantic"
+    - "-Wno-c++14-compat"
+    - "-Wno-c++14-compat-pedantic"
+    - "-Wno-c++17-compat"
+    - "-Wno-c++17-compat-pedantic"
+    - "-Wno-c++20-compat"
+    - "-Wno-c++20-compat-pedantic"
+    - "-Wno-c++23-compat"
+    - "-Wno-c++23-compat-pedantic"
+    - "-Wno-pre-c++14-compat"
+    - "-Wno-pre-c++14-compat-pedantic"
+    - "-Wno-pre-c++17-compat"
+    - "-Wno-pre-c++17-compat-pedantic"
+    - "-Wno-pre-c++20-compat"
+    - "-Wno-pre-c++20-compat-pedantic"
+    - "-Wno-pre-c++23-compat"
+    - "-Wno-pre-c++23-compat-pedantic"
+    - "-Wno-pre-c++26-compat"
+    - "-Wno-pre-c++26-compat-pedantic"
+Diagnostics:
+  ClangTidy:
+    Add:
+      [
+        abseil-*,
+        bugprone-*,
+        clang-analyzer-*,
+        concurrency-*,
+        cppcoreguidelines-*,
+        google-build-namespaces,
+        google-global-names-in-headers,
+        google-runtime-operator,
+        linuxkernel-must-check-errs,
+        llvm-redundant-casting,
+        misc-*,
+        modernize-*,
+        openmp-*,
+        performance-*,
+        portability-*,
+        readability-*,
+      ]
+    Remove:
+      [
+        bugprone-easily-swappable-parameters,
+        cppcoreguidelines-avoid-c-arrays,
+        cppcoreguidelines-avoid-do-while,
+        cppcoreguidelines-avoid-magic-numbers,
+        cppcoreguidelines-non-private-member-variables-in-classes,
+        cppcoreguidelines-owning-memory,
+        cppcoreguidelines-pro-bounds-pointer-arithmetic,
+        cppcoreguidelines-pro-type-reinterpret-cast,
+        misc-non-private-member-variables-in-classes,
+        misc-use-anonymous-namespace,
+        misc-use-internal-linkage,
+        modernize-avoid-c-arrays,
+        readability-identifier-length,
+        readability-magic-numbers,
+        readability-trailing-comma,
+      ]
+
+---
+If: # MARK: C
+  PathMatch: [.*\.c, .*\.h]
+
+CompileFlags:
+  Compiler: clang
+  BuiltinHeaders: QueryDriver
+  Add:
+    - "--target=x86_64-w64-mingw32"
+    - "-xc"
+    - "-std=c2y"
+    - "-fdefer-ts"
+    - "-fparse-all-comments"
+    # warnings on
+    - "-pedantic"
+    - "-Wall"
+    - "-Weverything"
+    # warnings off
+    - "-Wno-declaration-after-statement"
+    - "-Wno-missing-prototypes"
+    - "-Wno-padded"
+    - "-Wno-unsafe-buffer-usage"
+    # compatibily off
+    - "-Wno-c99-compat"
+    - "-Wno-c11-compat"
+    - "-Wno-c2x-compat"
+    - "-Wno-pre-c11-compat"
+    - "-Wno-pre-c23-compat"
+    - "-Wno-pre-c2y-compat"
+Diagnostics:
+  ClangTidy:
+    Add:
+      [
+        bugprone-*,
+        clang-analyzer-*,
+        concurrency-*,
+        google-global-names-in-headers,
+        linuxkernel-must-check-errs,
+        misc-*,
+        performance-*,
+        portability-*,
+        readability-*,
+      ]
+    Remove:
+      [
+        bugprone-easily-swappable-parameters,
+        misc-use-internal-linkage,
+        readability-identifier-length,
+        readability-magic-numbers,
+        readability-trailing-comma,
+      ]
