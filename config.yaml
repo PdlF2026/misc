@@ -67,7 +67,7 @@ CompileFlags:
   Compiler: clang++
   BuiltinHeaders: QueryDriver
   Add:
-    - "--target=x86_64-w64-mingw32"
+    - "-target=x86_64-w64-mingw32"
     - "-isystem"
     - "C:/DEV/SDKs/abseil/include"
     - "-xc++"
@@ -156,13 +156,13 @@ CompileFlags:
   Compiler: clang
   BuiltinHeaders: QueryDriver
   Add:
-    - "--target=x86_64-w64-mingw32"
+    - "-target=x86_64-w64-mingw32"
     - "-xc"
     - "-std=c2y"
     - "-fdefer-ts"
     - "-fparse-all-comments"
     # warnings on
-    - "-pedantic"
+    - "-pedantic"	
     - "-Wall"
     - "-Weverything"
     # warnings off
