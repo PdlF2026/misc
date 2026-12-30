@@ -67,7 +67,7 @@ CompileFlags:
   Compiler: clang++
   BuiltinHeaders: QueryDriver
   Add:
-    - "-target=x86_64-w64-mingw32"
+    - "--target=x86_64-w64-mingw32"
     - "-isystem"
     - "C:/DEV/SDKs/abseil/include"
     - "-xc++"
@@ -97,7 +97,6 @@ CompileFlags:
     - "-Wno-c++20-compat"
     - "-Wno-c++20-compat-pedantic"
     - "-Wno-c++23-compat"
-    - "-Wno-c++23-compat-pedantic"
     - "-Wno-pre-c++14-compat"
     - "-Wno-pre-c++14-compat-pedantic"
     - "-Wno-pre-c++17-compat"
@@ -156,7 +155,7 @@ CompileFlags:
   Compiler: clang
   BuiltinHeaders: QueryDriver
   Add:
-    - "-target=x86_64-w64-mingw32"
+    - "--target=x86_64-w64-mingw32"
     - "-xc"
     - "-std=c2y"
     - "-fdefer-ts"
